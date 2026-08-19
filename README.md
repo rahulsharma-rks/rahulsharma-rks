@@ -75,10 +75,10 @@ I work on designing and optimizing cloud infrastructure, automating operational 
 
 | Certification | Issued | Expires | Status |
 |---|---|---|---|
-| 🏅 AWS Certified DevOps Engineer – Professional | 08 Aug 2026 | 08 Aug 2029 | 🟢 Active |
-| 🏅 AWS Certified Solutions Architect – Associate | 20 Jun 2025 | 20 Jun 2028 | 🟢 Active |
-| 🏅 AWS Incident Response Demonstrated | 12 Aug 2026 | 12 Aug 2027 | 🟢 Active |
-| 🏅 AWS Agentic AI Demonstrated | 18 Aug 2026 | 18 Aug 2027 | 🟢 Active |
+| 🏅 [AWS Certified DevOps Engineer – Professional](https://www.credly.com/badges/4ce8901d-2e76-4b93-bcdb-1e80a5e239a7/public_url) | 08 Aug 2026 | 08 Aug 2029 | 🟢 Active |
+| 🏅 [AWS Certified Solutions Architect – Associate](https://www.credly.com/badges/7b5ba99f-fd8d-4e2f-b96b-b16dc69155c0/public_url) | 20 Jun 2025 | 20 Jun 2028 | 🟢 Active |
+| 🏅 [AWS Incident Response Demonstrated](https://www.credly.com/badges/6f6ea444-6d06-4e1e-bd36-9b64594dba31/public_url) | 12 Aug 2026 | 12 Aug 2027 | 🟢 Active |
+| 🏅 [AWS Agentic AI Demonstrated](https://www.credly.com/badges/5fdfdf1b-c5d8-4da6-ae10-2e192ca51baf/public_url) | 18 Aug 2026 | 18 Aug 2027 | 🟢 Active |
 
 ---
 
@@ -90,7 +90,6 @@ Jain University, Bangalore · 2021
 **Bachelor of Computer Applications (BCA)**  
 Siliguri Institute of Technology, MAKAUT · 2018
 
----
 ---
 
 ## 🚀 What I Focus On
