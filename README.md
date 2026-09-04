@@ -9,9 +9,6 @@
   <a href="https://www.linkedin.com/in/rahulsharma31/">
     <img src="https://img.shields.io/badge/LinkedIn-rahulsharma31-0A66C2?style=flat&logo=linkedin&logoColor=white" />
   </a>
-  <a href="mailto:rahulsharma.rks31@gmail.com">
-    <img src="https://img.shields.io/badge/Email-rahulsharma.rks31@gmail.com-EA4335?style=flat&logo=gmail&logoColor=white" />
-  </a>
   <a href="https://rahulkspace.netlify.app/">
     <img src="https://img.shields.io/badge/Portfolio-rahulkspace.netlify.app-2563EB?style=flat&logo=google-chrome&logoColor=white" />
   </a>
