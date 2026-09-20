@@ -1,7 +1,7 @@
 <h1 align="center">Rahul Sharma</h1>
 
 <p align="center">
-  <b>Senior Cloud Engineer · AWS · Azure · IaC & Automation</b><br/>
+  <b>Senior AWS Cloud Engineer · AWS · Azure · IaC & Automation</b><br/>
   <i>Building, automating, securing, and optimizing cloud infrastructure</i>
 </p>
 
@@ -21,17 +21,17 @@
 
 ## 👋 About Me
 
-Cloud Engineer with 5+ years of experience specializing in **AWS** and hands-on experience across **Azure**, focused on cloud infrastructure, automation, security, performance, and FinOps.
+Cloud Engineer with 5+ years of experience specializing in **AWS**, with hands-on experience across **Azure**, focused on cloud infrastructure, automation, security, cost optimization, and production operations.
 
-I work on designing and optimizing cloud infrastructure, automating operational workflows, improving cloud efficiency, and supporting production environments. My primary focus is AWS, with Azure experience across infrastructure, deployments, networking, security, and operations.
+I design and automate cloud infrastructure with Terraform and Python/Boto3, run AWS Well-Architected reviews across multi-account environments, and build CI/CD pipelines on both AWS (CodePipeline, CodeBuild) and Azure DevOps. My work spans IAM security hygiene, credential lifecycle automation with AWS Secrets Manager, cross-cloud migrations, and FinOps-driven cost reduction.
 
 ```text
 ☁️  AWS-focused Cloud Engineer with Azure experience
 🏗️  Infrastructure as Code & Cloud Automation
 💰  FinOps & Cloud Cost Optimization
-🔐  Cloud Security & Access Management
-🚨  Production Operations & Incident Management
-🐍  Terraform, Python & Linux
+🔐  IAM Security, Secrets Management & Access Governance
+🚨  Production Operations & Incident Response
+🐍  Terraform, Python (Boto3) & Linux
 📍  India
 ```
 
@@ -50,23 +50,28 @@ I work on designing and optimizing cloud infrastructure, automating operational 
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![Bash](https://img.shields.io/badge/Bash-121011?style=for-the-badge&logo=gnubash&logoColor=white)
 
-### 📦 Containers & DevOps
+### 📦 Containers & CI/CD
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-![CI/CD](https://img.shields.io/badge/CI%2FCD-181717?style=for-the-badge&logo=githubactions&logoColor=white)
+![AWS CodePipeline](https://img.shields.io/badge/AWS%20CodePipeline-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![Azure DevOps](https://img.shields.io/badge/Azure%20DevOps-0078D7?style=for-the-badge&logo=azuredevops&logoColor=white)
 
-### 🔐 Security & Operations
+### 🔐 Security & Governance
 ![AWS IAM](https://img.shields.io/badge/AWS%20IAM-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white)
+![AWS Secrets Manager](https://img.shields.io/badge/AWS%20Secrets%20Manager-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
 ![Azure RBAC](https://img.shields.io/badge/Azure%20RBAC-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![FinOps](https://img.shields.io/badge/FinOps-2563EB?style=for-the-badge&logoColor=white)
+
+### 💰 FinOps
+![Cost Explorer](https://img.shields.io/badge/AWS%20Cost%20Explorer-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![Trusted Advisor](https://img.shields.io/badge/Trusted%20Advisor-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
 
 ### 🗄️ Databases & Tools
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![Jira](https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white)
 
 ---
-
 
 ## 📜 Certifications
 
@@ -81,24 +86,22 @@ I work on designing and optimizing cloud infrastructure, automating operational 
 
 ## 🎓 Education
 
-**Master of Computer Applications (MCA)**  
+**Master of Computer Applications (MCA)**
 Jain University, Bangalore · 2021
 
-**Bachelor of Computer Applications (BCA)**  
+**Bachelor of Computer Applications (BCA)**
 Siliguri Institute of Technology, MAKAUT · 2018
 
 ---
 
 ## 🚀 What I Focus On
 
-- AWS cloud infrastructure and architecture
-- Infrastructure as Code and automation
+- AWS Well-Architected reviews and multi-account cost/security remediation
+- Infrastructure as Code with Terraform, automation with Python/Boto3
+- CI/CD on AWS CodePipeline/CodeBuild and Azure DevOps
+- IAM security hygiene, least-privilege access, and secrets lifecycle automation
 - Cloud cost optimization and FinOps
-- Production operations and reliability
-- Cloud security and access management
-- Infrastructure performance optimization
-- AWS and Azure cloud operations
-- Automation with Terraform, Python, and Linux
+- Cross-cloud migrations and Azure infrastructure operations
 
 ---
 
@@ -125,5 +128,5 @@ Siliguri Institute of Technology, MAKAUT · 2018
 ---
 
 <p align="center">
-  <i>Cloud infrastructure · Automation · Reliability · Cost Optimization</i>
+  <i>Cloud infrastructure · Automation · Security · Cost Optimization</i>
 </p>
