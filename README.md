@@ -1,8 +1,8 @@
 <h1 align="center">Rahul Sharma</h1>
 
 <p align="center">
-  <b>Senior AWS Cloud Engineer · AWS · Azure · IaC & Automation</b><br/>
-  <i>Building, automating, securing, and optimizing cloud infrastructure</i>
+  <b>Senior AWS Cloud / DevOps Engineer · EKS & Kubernetes · Terraform · SRE & Incident Response</b><br/>
+  <i>Building, automating, securing, and keeping production cloud infrastructure running</i>
 </p>
 
 <p align="center">
@@ -17,23 +17,50 @@
   </a>
 </p>
 
+<p align="center">
+  <b>🟢 Open to work · Immediate joiner · India (open to relocation and remote)</b>
+</p>
+
 ---
 
 ## 👋 About Me
 
-Cloud Engineer with 5+ years of experience specializing in **AWS**, with hands-on experience across **Azure**, focused on cloud infrastructure, automation, security, cost optimization, and production operations.
+I'm a cloud and DevOps engineer with 5+ years on **AWS** (Azure as my second platform). Most of that time was spent on client production environments at CloudThat: multi-account, multi-environment setups where I created resources, kept EKS clusters healthy, and handled the incidents when something broke.
 
-I design and automate cloud infrastructure with Terraform and Python/Boto3, run AWS Well-Architected reviews across multi-account environments, and build CI/CD pipelines on both AWS (CodePipeline, CodeBuild) and Azure DevOps. My work spans IAM security hygiene, credential lifecycle automation with AWS Secrets Manager, cross-cloud migrations, and FinOps-driven cost reduction.
+Day to day that meant Terraform modules for VPC, EKS, ASG, EC2, ECR and CloudWatch; EKS upgrades planned across dev, stage and prod in agreed downtime windows; on-call with P1 response targets and RCAs afterwards; and cost reviews that brought one account's monthly spend from roughly $60–70K down to $45–50K. I also mentored a team of 4–5 engineers until they could troubleshoot production issues on their own.
 
 ```text
-☁️  AWS-focused Cloud Engineer with Azure experience
-🏗️  Infrastructure as Code & Cloud Automation
-💰  FinOps & Cloud Cost Optimization
-🔐  IAM Security, Secrets Management & Access Governance
-🚨  Production Operations & Incident Response
-🐍  Terraform, Python (Boto3) & Linux
-📍  India
+☁️  AWS-first Cloud / DevOps Engineer, Azure as second platform
+☸️  Production EKS: upgrades, VPC CNI, ALB controller, IRSA / Pod Identity, Karpenter
+🏗️  Infrastructure as Code with Terraform & CloudFormation
+🚨  On-call, incident response & RCA
+💰  FinOps & cloud cost optimization
+🔐  IAM, secrets management & access governance
+📍  Siliguri, West Bengal, India
 ```
+
+---
+
+## 💼 Experience
+
+**Senior Research Associate, Cloud & DevOps: CloudThat** · Oct 2024 – Aug 2026
+Client production on AWS across 10+ accounts. Ran 3–4 EKS clusters across dev/stage/prod, wrote and tested Terraform modules, handled on-call and RCAs, drove cost reductions, and mentored a team of 4–5.
+
+**Research Associate, Cloud & DevOps: CloudThat** · Nov 2021 – Oct 2024
+Bengaluru. Hands-on AWS and Azure infrastructure, automation and CI/CD for client workloads.
+
+**Research Intern, Cloud & DevOps: CloudThat** · Apr 2021
+Bengaluru.
+
+---
+
+## 🧪 Projects
+
+| Project | What it is |
+|---|---|
+| 🔎 [**TrailLens**](https://github.com/rahulsharma-rks/traillens) · [live](https://traillens-cloudtrail.netlify.app) | Open-source, web-only AWS CloudTrail audit log viewer. 17 built-in detection rules plus support for custom rules. v0.1 released, feedback welcome. |
+| 🤖 [**n8n-eks-incident-ai**](https://github.com/rahulsharma-rks/n8n-eks-incident-ai) | AI-assisted EKS incident analysis: pulls CloudWatch Logs through n8n and an AI model to speed up triage. |
+| 🌐 [**myPortfolio**](https://github.com/rahulsharma-rks/myPortfolio) · [live](https://rahulkspace.netlify.app/) | Personal portfolio (static HTML/CSS/JS on Netlify) with case studies. |
 
 ---
 
@@ -49,16 +76,21 @@ I design and automate cloud infrastructure with Terraform and Python/Boto3, run 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![Bash](https://img.shields.io/badge/Bash-121011?style=for-the-badge&logo=gnubash&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)
 
 ### 📦 Containers & CI/CD
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Amazon EKS](https://img.shields.io/badge/Amazon%20EKS-FF9900?style=for-the-badge&logo=amazoneks&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
 ![AWS CodePipeline](https://img.shields.io/badge/AWS%20CodePipeline-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
 ![Azure DevOps](https://img.shields.io/badge/Azure%20DevOps-0078D7?style=for-the-badge&logo=azuredevops&logoColor=white)
 
-### 🔐 Security & Governance
+### 🔐 Security, Monitoring & Governance
 ![AWS IAM](https://img.shields.io/badge/AWS%20IAM-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white)
 ![AWS Secrets Manager](https://img.shields.io/badge/AWS%20Secrets%20Manager-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![CloudTrail](https://img.shields.io/badge/CloudTrail-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![CloudWatch](https://img.shields.io/badge/CloudWatch-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
 ![Azure RBAC](https://img.shields.io/badge/Azure%20RBAC-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
 
 ### 💰 FinOps
@@ -94,14 +126,9 @@ Siliguri Institute of Technology, MAKAUT · 2018
 
 ---
 
-## 🚀 What I Focus On
+## 🎯 Looking For
 
-- AWS Well-Architected reviews and multi-account cost/security remediation
-- Infrastructure as Code with Terraform, automation with Python/Boto3
-- CI/CD on AWS CodePipeline/CodeBuild and Azure DevOps
-- IAM security hygiene, least-privilege access, and secrets lifecycle automation
-- Cloud cost optimization and FinOps
-- Cross-cloud migrations and Azure infrastructure operations
+Senior AWS Cloud Engineer, Senior DevOps, SRE, and Cloud Platform roles, especially where there's real production Kubernetes/EKS ownership, Terraform, and an on-call culture that values good RCAs. Based in Siliguri; happy to relocate within India or work remote.
 
 ---
 
@@ -128,5 +155,5 @@ Siliguri Institute of Technology, MAKAUT · 2018
 ---
 
 <p align="center">
-  <i>Cloud infrastructure · Automation · Security · Cost Optimization</i>
+  <i>Cloud infrastructure · Kubernetes · Automation · Incident Response · Cost Optimization</i>
 </p>
