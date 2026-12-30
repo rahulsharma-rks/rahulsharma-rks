@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 230" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<defs><pattern id="d" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3" fill="#8b949e"/></pattern>
-<linearGradient id="f"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="m"><rect x="520" width="320" height="230" fill="url(#f)"/></mask></defs>
-<rect width="840" height="230" rx="12" fill="#161b22"/><rect x="520" width="320" height="230" fill="url(#d)" mask="url(#m)"/>
-<text x="32" y="78" font-size="40" font-weight="700" fill="#fff">Rahul Sharma</text>
-<text x="32" y="118" font-size="20" fill="#c9d1d9">Senior AWS Cloud / DevOps Engineer</text>
-<text x="32" y="148" font-size="17" fill="#8b949e">EKS · Terraform · SRE and incident response</text>
-<clipPath id="c0"><rect x="32" y="170" height="32" width="0"><animate attributeName="width" from="0" to="760" begin="0.5s" dur="2.5s" fill="freeze"/></rect></clipPath><text x="32" y="192" font-size="17" fill="#3fb950" clip-path="url(#c0)">Open to work · Immediate joiner · Relocation or remote</text>
-</svg>
