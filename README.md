@@ -1,4 +1,4 @@
-<img src="assets/header.svg" width="100%" alt="Rahul Sharma, Senior AWS Cloud / DevOps Engineer. Open to work, immediate joiner.">
+<img src="assets/header.svg" width="100%" alt="Rahul Kr Sharma, Senior AWS Cloud / DevOps Engineer. Open to work, immediate joiner.">
  
 <p align="center">
   <a href="#projects"><b>Projects</b></a> ·
