@@ -12,11 +12,19 @@ h1{font-size:22px;margin:8px 0}a{color:#58a6ff}
 form{display:flex;gap:8px}input{flex:1;min-width:0;background:#010409;color:inherit;border:1px solid #30363d;border-radius:6px;padding:10px;font:inherit}
 button{background:#21262d;color:inherit;border:1px solid #30363d;border-radius:6px;padding:8px 10px;font:inherit;cursor:pointer}
 #chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#chips button{font-size:12px}
+#win{border:1px solid #3fb950;border-radius:8px;padding:12px 16px;margin:10px 0;background:#0f2418}
+#win h2{margin:0 0 6px;font-size:18px;color:#3fb950}#win p{margin:6px 0}
 </style></head><body><main>
 <h1>🎮 Save the cluster</h1>
 <div id="hud"><span id="time"></span><span id="health"></span><span id="score"></span></div>
 <p class="d">payment-api runs on EKS, deployed by Argo CD.</p>
 <div id="log" aria-live="polite"></div>
+<div id="win" role="status" hidden>
+<h2>🎉 Congratulations, you saved the cluster!</h2>
+<p>Final score: <b id="final"></b>. You restored service and closed the incident with a real fix.</p>
+<p>Facing a real one? Try my <a href="https://www.agensi.io/skills/eks-pod-failure-triage">EKS Pod Failure Triage skill</a>.</p>
+<button type="button" id="again">Play again</button>
+</div>
 <form id="f"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command" placeholder="type a command, or help"><button>Run</button></form>
 <div id="chips"></div>
 <p><a href="https://github.com/rahulsharma-rks">← Back to my GitHub profile</a></p>
@@ -33,6 +41,10 @@ function show(lines) {
     if (tone) d.className = tone;
     $('log').append(d);
   }
+  $('win').hidden = state.stage !== 'won';
+  $('final').textContent = state.score;
+  // Shrink the terminal on a win so the card is on screen without scrolling.
+  $('log').style.height = state.stage === 'won' ? '32vh' : '';
   $('log').scrollTop = $('log').scrollHeight;
   $('time').textContent = '⏱ ' + state.time + 's';
   $('health').textContent = '❤ service health ' + state.health + '%';
@@ -56,6 +68,7 @@ function run(raw) {
   show([{ text: '$ ' + raw, tone: 'd' }, ...Game.step(state, raw)]);
 }
 
+$('again').onclick = start;
 $('f').onsubmit = e => { e.preventDefault(); run($('in').value); $('in').value = ''; };
 
 ['help', 'kubectl get pods', 'kubectl describe pod', 'kubectl logs --previous', 'argocd app history payment-api',
