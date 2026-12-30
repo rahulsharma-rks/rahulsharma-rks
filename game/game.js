@@ -1,17 +1,40 @@
 // Game rules. No DOM access here, so the same file runs in the browser and in node tests.
 (function () {
   const PODS = ['7d9f', 'x2kq', 'm8rt'];
+  // Kept under 37 characters wide so it doesn't wrap on a phone.
   const podTable = (ready, status, restarts) =>
-    'NAME              READY  STATUS            RESTARTS\n' +
-    PODS.map((p, i) => `payment-api-${p}  ${ready}    ${status.padEnd(18)}${restarts ? restarts + i : 0}`).join('\n');
+    'POD       READY STATUS           RST\n' +
+    PODS.map((p, i) => `api-${p}  ${ready}   ${status.padEnd(17)}${restarts + i}`).join('\n');
 
-  const HELP = [
-    'kubectl get pods', 'kubectl describe pod', 'kubectl logs --previous', 'argocd app history payment-api',
-    'kubectl rollout undo', 'kubectl rollout restart', 'kubectl delete pod', 'kubectl scale',
-    'argocd app set payment-api --sync-policy none', 'git revert HEAD',
-    'After recovery: close, rca, raise limit',
-    'Screen: clear (or cls), restart'
-  ].join('\n');
+  // Fixes stay hidden until the player has looked at something.
+  const LOOK = ['kubectl get pods', 'kubectl describe pod', 'kubectl logs --previous', 'argocd app history payment-api'];
+  const FIX = ['kubectl delete pod', 'kubectl rollout restart', 'kubectl rollout undo', 'git revert HEAD'];
+  const CLOSE = ['close', 'rca', 'raise limit'];
+
+  function choices(s) {
+    if (s.stage === 'followup') return CLOSE;
+    if (s.stage !== 'incident') return [];
+    return s.seen.length ? [...LOOK, ...FIX] : LOOK;
+  }
+
+  function help(s) {
+    const screen = 'Screen: clear (or cls), restart';
+    if (s.stage === 'followup') return [...CLOSE, screen].join('\n');
+    if (!s.seen.length) return [...LOOK, screen, 'Find some evidence to unlock the fixes.'].join('\n');
+    return [...LOOK, ...FIX, 'kubectl scale', 'argocd app set payment-api --sync-policy none', screen].join('\n');
+  }
+
+  // Plain-language explanation, shown after a win or a loss.
+  const debrief = s => ({
+    title: s.stage === 'won' ? '🎉 Congratulations, you saved the cluster!' : '💥 Incident lost. Here is what happened.',
+    points: [
+      'A new release added a report cache that needed more memory than the app was allowed (256Mi).',
+      'Each copy of the app was stopped when it hit that limit, restarted, and failed again. Customers saw errors.',
+      'Read the evidence first. Deleting or restarting only repeats the crash.',
+      'Argo CD keeps the cluster matching Git, so the lasting fix is to revert the release in Git. A manual rollback gets undone.',
+      'Then fix the memory problem, add an alert and write it up, or it happens again.'
+    ]
+  });
 
   const newGame = () => ({ time: 120, health: 100, score: 0, seen: [], paused: false, stage: 'incident' });
 
@@ -45,7 +68,7 @@
 
   // Each rule: [pattern, stage, action]. First match wins.
   const RULES = [
-    [/^help$/, '*', () => [out(HELP)]],
+    [/^help$/, '*', s => [out(help(s))]],
 
     [/^kubectl get (pods?|po)\b/, 'incident', s => {
       evidence(s, 'get', 10);
@@ -62,7 +85,7 @@
     [/^kubectl logs\b/, 'incident', () => [out('The container just restarted. Nothing useful yet. What about the previous one?', 'd')]],
     [/^(argocd app history\b|git log\b|kubectl rollout history\b)/, 'incident', s => {
       evidence(s, 'history', 20);
-      return [out('a1f3c9e  deploy payment-api 2.4.0   20 minutes ago\n9b7d210  deploy payment-api 2.3.1   9 days ago\nArgo CD: auto-sync and self-heal are ON', 'y')];
+      return [out('a1f3c9e  release 2.4.0   20 min ago\n9b7d210  release 2.3.1   9 days ago\nArgo CD: auto-sync and self-heal ON', 'y')];
     }],
 
     [/^git revert\b/, 'incident', s => restored(s, 'Release commit reverted and pushed. Argo CD syncs the last good version.')],
@@ -134,7 +157,7 @@
     return s.time === 0 ? [lose(s)] : [];
   }
 
-  const api = { newGame, step, tick, normalise, status };
+  const api = { newGame, step, tick, normalise, status, choices, debrief };
   if (typeof module !== 'undefined') module.exports = api;
   else window.Game = api;
 })();

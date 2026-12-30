@@ -1,7 +1,7 @@
 // Run with: node --test game/*.test.js
 const test = require('node:test');
 const assert = require('node:assert');
-const { newGame, step, tick, normalise, status } = require('./game.js');
+const { newGame, step, tick, normalise, status, choices, debrief } = require('./game.js');
 
 const play = (...cmds) => { const s = newGame(); cmds.forEach(c => step(s, c)); return s; };
 const text = lines => lines.map(l => l.text).join('\n');
@@ -50,4 +50,18 @@ test('evidence only scores once', () => {
 test('status says whether the game was won or is still open', () => {
   assert.match(status(newGame()).text, /still open/);
   assert.match(status(play('git revert HEAD', 'rca')).text, /already won/);
+});
+test('fixes unlock only after evidence, in buttons and in help', () => {
+  assert.ok(!choices(newGame()).includes('git revert HEAD'));
+  assert.doesNotMatch(text(step(newGame(), 'help')), /git revert/);
+  assert.ok(choices(play('kubectl describe pod')).includes('git revert HEAD'));
+});
+test('pod table fits a phone', () => {
+  const lines = text(step(newGame(), 'kubectl get pods')).split('\n');
+  assert.ok(lines.every(l => l.length <= 37));
+});
+test('winning and losing both get an explanation', () => {
+  for (const s of [play('git revert HEAD', 'rca'), play(...Array(5).fill('kubectl delete pod'))]) {
+    assert.ok(debrief(s).points.length > 0);
+  }
 });
