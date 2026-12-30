@@ -106,10 +106,18 @@
       : 'Outage escalated. Customers noticed before you fixed it.', 'r');
   }
 
+  // One line saying where the game stands, so a cleared screen still makes sense.
+  function status(s) {
+    if (s.stage === 'won') return out('You already won this one. Final score: ' + s.score + '. Type restart to play again.', 'g');
+    if (s.stage === 'lost') return out('This incident was lost. Type restart to try again.', 'r');
+    if (s.stage === 'followup') return out('Service is restored. Choose: close, rca or raise limit.', 'y');
+    return out('Incident still open and the clock is running.', 'y');
+  }
+
   function step(s, raw) {
     const c = normalise(raw);
     if (!c) return [];
-    if (over(s)) return [out('Game over. Type restart.', 'y')];
+    if (over(s)) return [status(s)];
     const rule = RULES.find(([re, stage]) => (stage === '*' || stage === s.stage) && re.test(c));
     let lines;
     if (rule) lines = rule[2](s);
@@ -126,7 +134,7 @@
     return s.time === 0 ? [lose(s)] : [];
   }
 
-  const api = { newGame, step, tick, normalise };
+  const api = { newGame, step, tick, normalise, status };
   if (typeof module !== 'undefined') module.exports = api;
   else window.Game = api;
 })();

@@ -1,7 +1,7 @@
 // Run with: node --test game/*.test.js
 const test = require('node:test');
 const assert = require('node:assert');
-const { newGame, step, tick, normalise } = require('./game.js');
+const { newGame, step, tick, normalise, status } = require('./game.js');
 
 const play = (...cmds) => { const s = newGame(); cmds.forEach(c => step(s, c)); return s; };
 const text = lines => lines.map(l => l.text).join('\n');
@@ -46,4 +46,8 @@ test('clock stops once service is restored', () => {
 });
 test('evidence only scores once', () => {
   assert.equal(play('kubectl get pods', 'kubectl get pods').score, 10);
+});
+test('status says whether the game was won or is still open', () => {
+  assert.match(status(newGame()).text, /still open/);
+  assert.match(status(play('git revert HEAD', 'rca')).text, /already won/);
 });
