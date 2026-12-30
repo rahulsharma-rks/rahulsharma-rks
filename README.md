@@ -71,11 +71,11 @@ A DevSecOps pipeline for a Python API on AWS EKS. The pipeline blocks bad code a
 
 ## 🎮 Game: save the cluster
 
-It's 2 a.m. `payment-api` is in `CrashLoopBackOff` and your phone is ringing.
+It's 2 a.m. `payment-api` is in `CrashLoopBackOff` and your phone is ringing. The service runs on EKS, deployed by Argo CD.
 
 <img src="assets/alert.gif" width="100%" alt="Terminal showing payment-api pods going into CrashLoopBackOff">
 
-⌨️ **[Play the terminal version](https://rahulsharma-rks.github.io/rahulsharma-rks/assets/incident.html)**: type commands against the clock. Or click through it here.
+⌨️ **[Play the terminal version](https://rahulsharma-rks.github.io/rahulsharma-rks/game/)**: type commands against the clock. Or click through it here.
 
 <details>
 <summary>Delete the pods</summary>
@@ -112,6 +112,14 @@ Customers are seeing errors. Your move?
 </details>
 
 <details>
+<summary>Run <code>kubectl rollout undo</code></summary>
+<br>
+
+↩️ Argo CD self-heal puts the broken release straight back. Git is the source of truth. **Pick another.**
+
+</details>
+
+<details>
 <summary>Run <code>kubectl rollout restart</code></summary>
 <br>
 
@@ -120,7 +128,7 @@ Customers are seeing errors. Your move?
 </details>
 
 <details>
-<summary>Run <code>kubectl rollout undo</code> to the last good version</summary>
+<summary>Run <code>git revert</code> on the release commit and let Argo CD sync</summary>
 <br>
 
 ✅ Errors drop and the pods stay up.
@@ -141,7 +149,7 @@ What now?
 <summary>Find the memory growth, load test, fix requests and limits, add an alert, write the RCA</summary>
 <br>
 
-<img src="assets/recovered.gif" width="100%" alt="Rollback restoring all payment-api pods to Running">
+<img src="assets/recovered.gif" width="100%" alt="Git revert restoring all payment-api pods to Running">
 
 🏆 **Incident closed.** You kept users safe first, then fixed the cause.
 
