@@ -48,13 +48,14 @@ function start() {
 function run(raw) {
   if (!raw.trim()) return;
   if (raw.trim().toLowerCase() === 'restart') return start();
+  if (['clear', 'cls'].includes(raw.trim().toLowerCase())) { $('log').textContent = ''; return; }
   show([{ text: '$ ' + raw, tone: 'd' }, ...Game.step(state, raw)]);
 }
 
 $('f').onsubmit = e => { e.preventDefault(); run($('in').value); $('in').value = ''; };
 
 ['help', 'kubectl get pods', 'kubectl describe pod', 'kubectl logs --previous', 'argocd app history payment-api',
- 'kubectl rollout undo', 'git revert HEAD', 'close', 'rca', 'raise limit', 'restart'].forEach(label => {
+ 'kubectl rollout undo', 'git revert HEAD', 'close', 'rca', 'raise limit', 'clear', 'restart'].forEach(label => {
   const b = document.createElement('button');
   b.type = 'button';
   b.textContent = label;

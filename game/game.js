@@ -9,7 +9,8 @@
     'kubectl get pods', 'kubectl describe pod', 'kubectl logs --previous', 'argocd app history payment-api',
     'kubectl rollout undo', 'kubectl rollout restart', 'kubectl delete pod', 'kubectl scale',
     'argocd app set payment-api --sync-policy none', 'git revert HEAD',
-    'After recovery: close, rca, raise limit'
+    'After recovery: close, rca, raise limit',
+    'Screen: clear (or cls), restart'
   ].join('\n');
 
   const newGame = () => ({ time: 120, health: 100, score: 0, seen: [], paused: false, stage: 'incident' });
