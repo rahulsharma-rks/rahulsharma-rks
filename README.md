@@ -13,23 +13,40 @@ I'm a cloud and DevOps engineer with 5+ years on AWS (Azure as my second platfor
 ## Projects
 
 <p align="center">
-  <a href="https://traillens-cloudtrail.netlify.app"><img src="assets/traillens.svg" width="49%" alt="TrailLens v0.3.0: browser-based CloudTrail audit log viewer. Open the live app."></a>
+  <a href="https://traillens-cloudtrail.netlify.app"><img src="assets/traillens.svg" width="49%" alt="TrailLens: browser-based CloudTrail audit log viewer. Open the live app."></a>
+  <a href="https://github.com/rahulsharma-rks/patchclock"><img src="assets/patchclock.svg" width="49%" alt="PatchClock: shows which vulnerable images in a Kubernetes cluster to fix first"></a>
   <a href="https://github.com/rahulsharma-rks/shipguard"><img src="assets/shipguard.svg" width="49%" alt="ShipGuard: DevSecOps pipeline on EKS with Argo CD, Kyverno, ZAP and signed images"></a>
+  <a href="https://github.com/rahulsharma-rks/n8n-eks-incident-ai"><img src="assets/n8n.svg" width="49%" alt="n8n EKS Incident AI: reads logs when a pod crashes and reports the likely cause"></a>
 </p>
 
 <details>
 <summary><b>What TrailLens catches</b> (click to expand)</summary>
 <br>
 
-Drop in a CloudTrail export and get a risk-flagged timeline of who changed what. Nothing leaves your browser. Version 0.3.0 added detections for:
+Drop in a CloudTrail export and see who changed what, whether it looks like an attack, and what to do next. Your logs are never uploaded.
 
-- Commands run on servers
-- Backdoor logins
-- Code tampering
-- Disabled alerts and removed guardrails
-- AI and email service abuse
+- 63 built-in detection rules, plus your own
+- Links the steps of a likely account takeover into one path
+- A "what to do next" checklist, often with the AWS CLI command to undo a change
+- Redacted reports, plus CSV, JSON and SARIF export
 
 [Source code](https://github.com/rahulsharma-rks/traillens) · [Live app](https://traillens-cloudtrail.netlify.app)
+
+</details>
+
+<details>
+<summary><b>How PatchClock picks what to fix first</b> (click to expand)</summary>
+<br>
+
+Written in Go. It matches the images running in a cluster against vulnerability data that keeps updating, so it catches CVEs published after you deployed.
+
+- Flags critical and CISA known-exploited findings
+- Gives each one a fix-by date and alerts the owning team in Slack
+- Time-limited waivers go through pull requests
+- Its own image is Cosign-signed, and Kyverno rejects unsigned ones
+- Helm chart and Terraform included, tested on EKS
+
+[Code and docs](https://github.com/rahulsharma-rks/patchclock)
 
 </details>
 
@@ -185,33 +202,36 @@ Stuck on a real one? Try my [EKS Pod Failure Triage skill](https://www.agensi.io
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square) ![Microsoft Azure](https://img.shields.io/badge/Microsoft%20Azure-0078D4?style=flat-square)
 
 **DevOps & Containers**<br>
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) ![Amazon EKS](https://img.shields.io/badge/Amazon%20EKS-C75B12?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white) ![Argo CD](https://img.shields.io/badge/Argo%20CD-C9511F?style=flat-square&logo=argo&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white) ![AWS CodePipeline](https://img.shields.io/badge/AWS%20CodePipeline-232F3E?style=flat-square)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) ![Amazon EKS](https://img.shields.io/badge/Amazon%20EKS-C75B12?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white) ![Argo CD](https://img.shields.io/badge/Argo%20CD-C9511F?style=flat-square&logo=argo&logoColor=white) ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![AWS CodePipeline](https://img.shields.io/badge/AWS%20CodePipeline-232F3E?style=flat-square)
 
 **Infrastructure as Code**<br>
 ![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white) ![AWS CloudFormation](https://img.shields.io/badge/AWS%20CloudFormation-C2185B?style=flat-square)
 
+**DevSecOps**<br>
+![Trivy](https://img.shields.io/badge/Trivy-1F4E8C?style=flat-square) ![Gitleaks](https://img.shields.io/badge/Gitleaks-1F4E8C?style=flat-square) ![gosec](https://img.shields.io/badge/gosec-1F4E8C?style=flat-square) ![govulncheck](https://img.shields.io/badge/govulncheck-1F4E8C?style=flat-square) ![Hadolint](https://img.shields.io/badge/Hadolint-1F4E8C?style=flat-square) ![OWASP ZAP](https://img.shields.io/badge/OWASP%20ZAP-1F4E8C?style=flat-square) ![Cosign](https://img.shields.io/badge/Cosign-1F4E8C?style=flat-square) ![SBOM (CycloneDX)](https://img.shields.io/badge/SBOM%20%28CycloneDX%29-1F4E8C?style=flat-square) ![Kyverno](https://img.shields.io/badge/Kyverno-1F4E8C?style=flat-square)
+
+**Cloud Security**<br>
+![IAM](https://img.shields.io/badge/IAM-8B1E2D?style=flat-square) ![IRSA / Pod Identity](https://img.shields.io/badge/IRSA%20%2F%20Pod%20Identity-8B1E2D?style=flat-square) ![GuardDuty](https://img.shields.io/badge/GuardDuty-8B1E2D?style=flat-square) ![CloudTrail](https://img.shields.io/badge/CloudTrail-8B1E2D?style=flat-square) ![AWS Config](https://img.shields.io/badge/AWS%20Config-8B1E2D?style=flat-square)
+
 **Programming & Automation**<br>
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Go](https://img.shields.io/badge/Go-007D9C?style=flat-square&logo=go&logoColor=white) ![Shell Scripting](https://img.shields.io/badge/Shell%20Scripting-333333?style=flat-square&logo=gnubash&logoColor=white) ![n8n](https://img.shields.io/badge/n8n-C13D5C?style=flat-square&logo=n8n&logoColor=white)
 
-**Databases & Caching**<br>
-![Amazon RDS](https://img.shields.io/badge/Amazon%20RDS-3B48CC?style=flat-square) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-C6302B?style=flat-square&logo=redis&logoColor=white)
+**Databases**<br>
+![Amazon RDS](https://img.shields.io/badge/Amazon%20RDS-3B48CC?style=flat-square) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 
-**Monitoring**<br>
-![CloudWatch](https://img.shields.io/badge/CloudWatch-B0084D?style=flat-square) ![Prometheus](https://img.shields.io/badge/Prometheus-C2410C?style=flat-square&logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-C2620A?style=flat-square&logo=grafana&logoColor=white) ![Site24x7](https://img.shields.io/badge/Site24x7-2E7D32?style=flat-square) ![RCA](https://img.shields.io/badge/RCA-555555?style=flat-square)
-
-**Security & FinOps**<br>
-![IAM](https://img.shields.io/badge/IAM-8B1E2D?style=flat-square) ![GuardDuty](https://img.shields.io/badge/GuardDuty-8B1E2D?style=flat-square) ![CloudTrail](https://img.shields.io/badge/CloudTrail-8B1E2D?style=flat-square) ![AWS Config](https://img.shields.io/badge/AWS%20Config-8B1E2D?style=flat-square) ![Kyverno](https://img.shields.io/badge/Kyverno-1F4E8C?style=flat-square) ![Trusted Advisor](https://img.shields.io/badge/Trusted%20Advisor-1B660F?style=flat-square) ![Cost Explorer](https://img.shields.io/badge/Cost%20Explorer-1B660F?style=flat-square)
+**Monitoring & FinOps**<br>
+![Prometheus](https://img.shields.io/badge/Prometheus-C2410C?style=flat-square&logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-C2620A?style=flat-square&logo=grafana&logoColor=white) ![CloudWatch](https://img.shields.io/badge/CloudWatch-B0084D?style=flat-square) ![Site24x7](https://img.shields.io/badge/Site24x7-2E7D32?style=flat-square) ![Cost Explorer](https://img.shields.io/badge/Cost%20Explorer-1B660F?style=flat-square) ![Trusted Advisor](https://img.shields.io/badge/Trusted%20Advisor-1B660F?style=flat-square) ![RCA](https://img.shields.io/badge/RCA-555555?style=flat-square)
 
 ## Experience
 
 **CloudThat Technologies Pvt. Ltd.** · Apr 2021 – Aug 2026<br>
 Research Intern → Research Associate → Senior Research Associate, Cloud &amp; DevOps
 
-- Client production on AWS across 10+ accounts, plus Azure workloads
+- Owned 24/7 on-call across 10+ production AWS accounts, holding 99.9% availability
+- Cut monthly AWS spend by 20–30%, and EKS compute cost by 10–15%
 - Ran 3–4 EKS clusters across dev, stage and prod, with planned upgrades
-- Wrote and tested Terraform modules for VPC, EKS, ASG, EC2, ECR and CloudWatch
-- Handled on-call with P1 response targets and wrote the RCAs
-- Cut one account's monthly AWS spend by roughly 25%
+- Built reusable Terraform modules for network, EKS and compute
+- Restored service in 1–1.5 hours after a multi-component outage and wrote the RCA
 - Mentored a team of 4–5 engineers
 
 ## Certifications
